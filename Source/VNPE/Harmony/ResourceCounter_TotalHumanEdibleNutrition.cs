@@ -23,6 +23,10 @@ namespace VNPE
             for (int i = 0; i < manager.pipeNets.Count; ++i)
             {
                 var net = manager.pipeNets[i];
+                // Other pipe nets store fuel, oxygen, etc., not food
+                if (net.def.defName != "VNPE_NutrientPasteNet")
+                    continue;
+
                 __result += (int)net.Stored;
             }
         }
